@@ -2,8 +2,8 @@ import { View, Text } from "react-native";
 
 export default function Home() {
   return (
-    <View>
-      <Text>Home</Text>
+    <View className="flex-1 justify-center items-center bg-neutral-800">
+      <Text className="text-2xl font-bold text-white">Home</Text>
     </View>
   );
 }
