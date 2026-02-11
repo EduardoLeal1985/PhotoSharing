@@ -1,6 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { CameraView, CameraType, useCameraPermissions } from "expo-camera";
 import { useState, useRef } from "react";
+import { uploadToCloudinary } from "../lib/cloudinary";
 import {
   ActivityIndicator,
   Button,
@@ -42,7 +43,9 @@ export default function CameraScreen() {
   async function takePicture() {
     console.log("Taking picture...");
     const photo = await camera.current?.takePictureAsync();
-    console.log(photo);
+    if (!photo?.uri) return;
+    const cloudinaryResponse = await uploadToCloudinary(photo.uri);
+    console.log(JSON.stringify(cloudinaryResponse, null, 2));
   }
 
   return (

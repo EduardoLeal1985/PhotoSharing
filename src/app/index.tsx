@@ -8,6 +8,9 @@ export default function Home() {
       <Link href="/camera" className="text-white">
         Open Camera
       </Link>
+      <Link href="/event" className="text-white">
+        Event Details
+      </Link>
       <Ionicons name="add" size={30} color="white" />
     </View>
   );
