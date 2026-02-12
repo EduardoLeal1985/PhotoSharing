@@ -14,8 +14,8 @@ export default function Event() {
           .image("khhmdod2tgta4phfilok")
           .resize(
             thumbnail(),
-            // .width(width)
-            // .height(width * (4 / 3)),
+            // .height(0.5 * width)
+            // .width(width),
           )
           .effect(artisticFilter("incognito"))}
         className="w-full aspect-[3/4]"
