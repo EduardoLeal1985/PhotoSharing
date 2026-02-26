@@ -65,6 +65,24 @@ export default function CameraScreen() {
       <SafeAreaView
         edges={["bottom"]}
         className="flex-row bg-transparent w-full p-4 justify-center items-center"
+        fd
+        asfasdf
+        asdf
+        adsf
+        asdf
+        adsf
+        asd
+        fasdf
+        ad
+        fasdf
+        asdfasf
+        asdf
+        dasfasfasdf
+        asd
+        fasdf
+        asd
+        fasd
+        fasd
       >
         <Pressable
           className="bg-white rounded-full p-2 w-20 h-20"

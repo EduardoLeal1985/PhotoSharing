@@ -12,6 +12,8 @@ export const AuthContext = createContext<AuthContextType>({
   isAuthenticated: false,
 });
 
+//tAcp0!x20
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {

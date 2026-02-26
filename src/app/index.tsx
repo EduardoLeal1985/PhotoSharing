@@ -1,23 +1,41 @@
 import { Link } from "expo-router";
-import { View, Text } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { View, Text, ActivityIndicator, FlatList } from "react-native";
 import { useAuth } from "../providers/AuthProvider";
+import { useQuery } from "@tanstack/react-query";
+import { fetchEvents } from "../services/events";
+import EventListItem from "../components/EventListItem";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
 
-  console.log("User:", user);
-  console.log("Is Authenticated:", isAuthenticated);
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["events"],
+    queryFn: fetchEvents,
+  });
+
+  if (isLoading) {
+    return (
+      <View className="flex-1 justify-center items-center bg-neutral-800">
+        <ActivityIndicator size="large" color="#fff" />
+      </View>
+    );
+  }
+
+  if (error) {
+    return (
+      <View className="flex-1 justify-center items-center bg-neutral-800">
+        <Text className="text-white">Error: {error.message}</Text>
+      </View>
+    );
+  }
 
   return (
-    <View className="flex-1 justify-center items-center bg-neutral-800">
-      <Link href="/camera" className="text-white">
-        Open Camera
-      </Link>
-      <Link href="/event" className="text-white">
-        Event Details
-      </Link>
-      <Ionicons name="add" size={30} color="white" />
-    </View>
+    <FlatList
+      data={data}
+      keyExtractor={(item) => item.id.toString()}
+      renderItem={({ item }) => <EventListItem event={item} />}
+      contentInsetAdjustmentBehavior="automatic"
+      contentContainerClassName="gap-4 p-4"
+    />
   );
 }
