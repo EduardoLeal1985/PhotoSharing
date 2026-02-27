@@ -1,9 +1,9 @@
 import { Link } from "expo-router";
 import { View, Text, ActivityIndicator, FlatList } from "react-native";
-import { useAuth } from "../providers/AuthProvider";
+import { useAuth } from "@/providers/AuthProvider";
 import { useQuery } from "@tanstack/react-query";
-import { fetchEvents } from "../services/events";
-import EventListItem from "../components/EventListItem";
+import { fetchEvents } from "@/services/events";
+import EventListItem from "@/components/EventListItem";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();

@@ -1,6 +1,7 @@
-import { Text, View } from "react-native";
+import { Text, View, Pressable } from "react-native";
 
-import { Tables } from "../types/database.types";
+import { Tables } from "@/types/database.types";
+import { Link } from "expo-router";
 
 type Event = Tables<"events">;
 
@@ -10,8 +11,10 @@ type EventListItemProps = {
 
 export default function EventListItem({ event }: EventListItemProps) {
   return (
-    <View className="bg-neutral-800 p-4 rounded-lg">
-      <Text className="text-white text-2xl font-bold">{event.name}</Text>
-    </View>
+    <Link href={`/events/${event.id}`} asChild>
+      <Pressable className="bg-neutral-800 p-4 rounded-lg">
+        <Text className="text-white text-2xl font-bold">{event.name}</Text>
+      </Pressable>
+    </Link>
   );
 }

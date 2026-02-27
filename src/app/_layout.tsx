@@ -1,7 +1,7 @@
 import { Stack, Link } from "expo-router";
 import { DarkTheme, ThemeProvider } from "@react-navigation/native";
 
-import { AuthProvider } from "../providers/AuthProvider";
+import { AuthProvider } from "@/providers/AuthProvider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import "../../global.css";
@@ -24,7 +24,17 @@ export default function RootLayout() {
               }}
             />
             <Stack.Screen
-              name="camera"
+              name="events/[id]/index"
+              options={{
+                title: "Event Details",
+                headerBackButtonDisplayMode: "minimal",
+                headerTransparent: true,
+                headerBlurEffect: "dark",
+                headerLargeTitle: true,
+              }}
+            />
+            <Stack.Screen
+              name="events/[id]/camera"
               options={{
                 title: "Camera",
                 headerBackButtonDisplayMode: "minimal",

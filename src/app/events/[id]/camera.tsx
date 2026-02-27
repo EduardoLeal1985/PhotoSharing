@@ -1,14 +1,13 @@
 import { Ionicons } from "@expo/vector-icons";
 import { CameraView, CameraType, useCameraPermissions } from "expo-camera";
 import { useState, useRef } from "react";
-import { uploadToCloudinary } from "../lib/cloudinary";
+import { uploadToCloudinary } from "@/lib/cloudinary";
 import {
   ActivityIndicator,
   Button,
   Pressable,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -65,24 +64,6 @@ export default function CameraScreen() {
       <SafeAreaView
         edges={["bottom"]}
         className="flex-row bg-transparent w-full p-4 justify-center items-center"
-        fd
-        asfasdf
-        asdf
-        adsf
-        asdf
-        adsf
-        asd
-        fasdf
-        ad
-        fasdf
-        asdfasf
-        asdf
-        dasfasfasdf
-        asd
-        fasdf
-        asd
-        fasd
-        fasd
       >
         <Pressable
           className="bg-white rounded-full p-2 w-20 h-20"
