@@ -1,17 +1,23 @@
 import { useState } from "react";
 import { View, Text, TextInput, Button } from "react-native";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createEvent } from "@/services/events";
 import { useAuth } from "@/providers/AuthProvider";
+import { useRouter } from "expo-router";
 
 export default function CreateEvent() {
   const [name, setName] = useState("");
   const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const router = useRouter();
 
   const createEventMutation = useMutation({
-    mutationFn: () => createEvent({ name }),
-    onSuccess: () => {
+    mutationFn: () => createEvent({ name, owner_id: user?.id }),
+    onSuccess: (data) => {
       // Invalidate and refetch
+      queryClient.invalidateQueries({ queryKey: ["events"] });
+      setName("");
+      router.replace(`/events/${data.id}`); // navigate back to home after creating event
     },
   });
 
