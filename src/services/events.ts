@@ -9,7 +9,7 @@ export async function fetchEvents() {
 export async function fetchEventById(id: string) {
   const { data } = await supabase
     .from("events")
-    .select("*")
+    .select("*, assets(*)")
     .eq("id", id)
     .single()
     .throwOnError();

@@ -47,6 +47,16 @@ export default function RootLayout() {
                 ),
               }}
             />
+            <Stack.Screen
+              name="events/create"
+              options={{
+                title: "Create Event",
+                // headerBackButtonDisplayMode: "minimal",
+                // headerTransparent: true,
+                // headerBlurEffect: "dark",
+                presentation: "modal",
+              }}
+            />
           </Stack>
         </AuthProvider>
       </QueryClientProvider>

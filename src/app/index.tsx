@@ -1,9 +1,16 @@
 import { Link } from "expo-router";
-import { View, Text, ActivityIndicator, FlatList } from "react-native";
+import {
+  View,
+  Text,
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+} from "react-native";
 import { useAuth } from "@/providers/AuthProvider";
 import { useQuery } from "@tanstack/react-query";
 import { fetchEvents } from "@/services/events";
 import EventListItem from "@/components/EventListItem";
+import { Ionicons } from "@expo/vector-icons";
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth();
@@ -36,6 +43,16 @@ export default function Home() {
       renderItem={({ item }) => <EventListItem event={item} />}
       contentInsetAdjustmentBehavior="automatic"
       contentContainerClassName="gap-4 p-4"
+      ListHeaderComponent={() => {
+        return (
+          <Link href={"/events/create"} asChild>
+            <Pressable className="bg-purple-800 flex-row items-center justify-center p-4 rounded-lg">
+              <Ionicons name="add-outline" size={24} color="white" />
+              <Text className="text-white text-lg font-bold">Create Event</Text>
+            </Pressable>
+          </Link>
+        );
+      }}
     />
   );
 }

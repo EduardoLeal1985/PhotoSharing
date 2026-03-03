@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { CameraView, CameraType, useCameraPermissions } from "expo-camera";
-import { useState, useRef } from "react";
+import { useState, useRef, use } from "react";
 import { uploadToCloudinary } from "@/lib/cloudinary";
 import {
   ActivityIndicator,
@@ -11,10 +11,33 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { beginAsyncEvent } from "react-native/Libraries/Performance/Systrace";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { insertAsset } from "@/services/assets";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useAuth } from "@/providers/AuthProvider";
 
 export default function CameraScreen() {
   const [facing, setFacing] = useState<CameraType>("back");
   const [permission, requestPermission] = useCameraPermissions();
+  const queryClient = useQueryClient();
+  const router = useRouter();
+
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { user } = useAuth();
+
+  const insertAssetMutation = useMutation({
+    mutationFn: (assetId: string) =>
+      insertAsset({
+        event_id: id,
+        user_id: user?.id,
+        asset_id: assetId,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["events", id] });
+      router.back();
+    },
+  });
 
   const camera = useRef<CameraView>(null);
 
@@ -44,7 +67,7 @@ export default function CameraScreen() {
     const photo = await camera.current?.takePictureAsync();
     if (!photo?.uri) return;
     const cloudinaryResponse = await uploadToCloudinary(photo.uri);
-    console.log(JSON.stringify(cloudinaryResponse, null, 2));
+    insertAssetMutation.mutate(cloudinaryResponse.public_id);
   }
 
   return (
