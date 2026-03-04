@@ -41,8 +41,22 @@ export default function EventDetails() {
   }
 
   return (
-    <View className="flex-1 mt-52">
-      <Stack.Screen options={{ title: event.name }} />
+    <View className="flex-1 mt-10">
+      <Stack.Screen
+        options={{
+          title: event.name,
+          headerRight: () => (
+            <Link href={`/events/${id}/share`} asChild>
+              <Ionicons
+                name="share-outline"
+                size={24}
+                color="white"
+                className="mr-2 ml-2 p-1 rounded"
+              />
+            </Link>
+          ),
+        }}
+      />
       <View className="w-full">
         <Text className="text-white text-center p-2">
           {event.assets.length} itens encontrados

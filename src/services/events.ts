@@ -18,7 +18,10 @@ export async function fetchEventById(id: string) {
   return data;
 }
 
-export async function createEvent(newEvent: TablesInsert<"events">) {
+export async function createEvent(
+  newEvent: TablesInsert<"events">,
+  userId: string,
+) {
   const { data } = await supabase
     .from("events")
     .insert(newEvent)
@@ -26,5 +29,30 @@ export async function createEvent(newEvent: TablesInsert<"events">) {
     .single()
     .throwOnError();
 
+  await supabase
+    .from("event_memberships")
+    .insert({ event_id: data.id, user_id: userId })
+    .select()
+    .single()
+    .throwOnError();
+
   return data;
+}
+
+export async function joinEvent(eventId: string, userId: string) {
+  const { data } = await supabase
+    .from("event_memberships")
+    .insert({ event_id: eventId, user_id: userId })
+    .select("*")
+    .single()
+    .throwOnError();
+}
+
+export async function getEventsForUser(userId: string) {
+  const { data } = await supabase
+    .from("event_memberships")
+    .select("*, events(*)")
+    .eq("user_id", userId)
+    .throwOnError();
+  return data.map((event_membership) => event_membership.events);
 }

@@ -28,7 +28,7 @@ export default function RootLayout() {
               options={{
                 title: "Event Details",
                 headerBackButtonDisplayMode: "minimal",
-                headerTransparent: true,
+                // headerTransparent: true,
                 headerBlurEffect: "dark",
                 headerLargeTitle: true,
               }}
@@ -40,20 +40,31 @@ export default function RootLayout() {
                 headerBackButtonDisplayMode: "minimal",
                 headerTransparent: true,
                 headerBlurEffect: "dark",
-                headerRight: () => (
-                  <Link href="/" className="mr-4 ml-4">
-                    <Ionicons name="share-outline" size={24} color="white" />
-                  </Link>
-                ),
+                // headerRight: () => (
+                //   <Link href="/" className="mr-4 ml-4">
+                //     <Ionicons name="share-outline" size={24} color="white" />
+                //   </Link>
+                // ),
               }}
             />
             <Stack.Screen
               name="events/create"
               options={{
                 title: "Create Event",
-                // headerBackButtonDisplayMode: "minimal",
-                // headerTransparent: true,
-                // headerBlurEffect: "dark",
+                presentation: "modal",
+              }}
+            />
+            <Stack.Screen
+              name="events/[id]/share"
+              options={{
+                title: "Share Event",
+                presentation: "modal",
+              }}
+            />
+            <Stack.Screen
+              name="events/[id]/join"
+              options={{
+                title: "Join Event",
                 presentation: "modal",
               }}
             />

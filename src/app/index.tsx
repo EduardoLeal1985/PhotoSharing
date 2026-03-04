@@ -8,7 +8,7 @@ import {
 } from "react-native";
 import { useAuth } from "@/providers/AuthProvider";
 import { useQuery } from "@tanstack/react-query";
-import { fetchEvents } from "@/services/events";
+import { getEventsForUser } from "@/services/events";
 import EventListItem from "@/components/EventListItem";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -16,8 +16,8 @@ export default function Home() {
   const { user, isAuthenticated } = useAuth();
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ["events"],
-    queryFn: fetchEvents,
+    queryKey: ["events", user?.id],
+    queryFn: () => getEventsForUser(user?.id as string),
   });
 
   if (isLoading) {

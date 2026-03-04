@@ -12,7 +12,7 @@ export default function CreateEvent() {
   const router = useRouter();
 
   const createEventMutation = useMutation({
-    mutationFn: () => createEvent({ name, owner_id: user?.id }),
+    mutationFn: () => createEvent({ name, owner_id: user?.id }, user!.id),
     onSuccess: (data) => {
       // Invalidate and refetch
       queryClient.invalidateQueries({ queryKey: ["events"] });
